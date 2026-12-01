@@ -10,6 +10,8 @@ This is a draft of the file that becomes `AGENTS.md` at the root of `AutumnsGrov
 
 It is built from Nova's `AGENTS.md` (read for its structure) and from `engineering-practices.md`. `pi-review` reads `AGENTS.md` from the base commit, so it should be in place before the first review.
 
+**The reviewer section below is a snapshot, and it has moved on.** It says `claude-review` has no shell and gives the `review` check six states; the reader has had a shell since 2026-11-26 and keeps it, and the table has seven (decision 164). `AGENTS.md` is the live copy, and it is the one to follow when the two disagree — they disagree here, on purpose, because this file is the record of what the draft said and not a second set of instructions.
+
 ---
 
 # Lyra: instructions for agents
