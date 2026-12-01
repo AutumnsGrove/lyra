@@ -608,6 +608,18 @@ Four things follow, and each was a question in the issue. **The safeguard stays 
 
 What would reverse it is a third thing a recipe wants to say about its ending — an "either way" recipe, or a mapping from a reply to a verdict — at which point the option is a shape rather than a word, and the ambiguity decisions 115 and this one both refuse becomes a real question. A recipe that changes its `ending` should bump its version, the same as any other option: the pin covers tools and instructions, never the options, and that is the one thing about this ending a resume cannot detect on its own.
 
+### 164. Both readers, and the parked one is back
+
+Decided 2026-12-01, on Autumn's word. The 2026-11-26 experiment that parked `pi-review` across five repositories and left Anthropic's `claude-action` as the only reader is reverted here, and the shape it comes back in is this repository's own: the workflow is enabled again and **both readers stay**, because decision 144's argument did not go anywhere in five days. The split it records is unchanged — `claude-review` reads the diff and the files and owns the paperwork, `pi-review` has a shell and owns the bugs where the gate is lying — and it is `.github/REVIEW.md` that says which half is whose.
+
+The other four repositories took the full revert, which deletes `claude-code-review.yml`, `claude.yml` and `CLAUDE_CODE_OAUTH_TOKEN`, because there the trial replaced the reader rather than adding one. Skipping that here is the decision, not an omission: the secret stays because the workflow that spends it stays.
+
+The file itself needed nothing. `pi-review.yml` was already the settings rendered, and `sync.ts --check` disagreed with it only because the generator writes single quotes and this repository's Prettier sets `singleQuote: false`, so the committed file is the generated one after `prettier --write` and `--check` reads that as drift. What enabled it was the server-side flag: `gh workflow enable pi-review`. A manually disabled workflow stays disabled across new commits, which is why restoring the caller alone would have changed nothing.
+
+Two pieces of prose were wrong and are fixed rather than left to rot. `.github/REVIEW.md`'s "when you are the only reader" section explained itself by the workflow being disabled; it now explains itself by the carve-out, which is the case that still exists — the one pull request whose files are all under `docs/research/` or are `CHANGELOG.md`, where only `claude-review` runs. And `AGENTS.md`'s table of what the `review` check reports gained a seventh state, because the one thing the parked week taught that the table could not express is that "absent" has two causes. On 2026-12-01 a pull request sat with no `review` row at all and the table's instruction to treat that as `pending` was a dead end: no amount of waiting starts a workflow that is off. The row now says to ask `gh workflow list --all`, which reports `disabled_manually` where `gh pr checks` reports nothing.
+
+What would reverse it is the same thing that would reverse decision 144: one reader proving it catches what the other does not, and the other paying for nothing.
+
 ## Not discussed yet
 
 Nothing. The two questions the first slice carried are closed in 103, and what remains is writing rather than deciding: the spec rows for each area (a row table with IDs, written as each is built, decision 62), and the exact fields of each task's input, which each task defines when it is written.

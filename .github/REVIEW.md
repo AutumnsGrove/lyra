@@ -20,9 +20,11 @@ it applies.
 
 ## When you are the only reader
 
-While `pi-review` is disabled, `claude-review` is the only reader, so it does that list as
-well as this one. Nothing else is looking at the paperwork, the spec rows or the workflow
-YAML, and skipping them is a silent gap rather than a saved turn.
+`pi-review` never starts on a pull request whose files are all under `docs/research/` or are
+`CHANGELOG.md`, because its `paths` filter excludes them (the carve-out in decision 144). On
+one of those, `claude-review` is the only reader, so it does that list as well as this one.
+Nothing else is looking at the paperwork, the spec rows or the workflow YAML on that pull
+request, and skipping them is a silent gap rather than a saved turn.
 
 ## What to spend your turns on
 
