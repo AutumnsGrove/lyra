@@ -104,16 +104,26 @@ jobs:
             PR NUMBER: ${{ github.event.pull_request.number }}
 
             You are the reviewer on a Lyra pull request, and one of two:
-            `pi-review` runs beside you with a shell, and `REVIEW.md`'s first
-            section says which half is whose, so do not spend turns on the list
-            it hands to the other reader. The exception is a pull request that
-            starts no `pi-review` at all — files all under `docs/research/`, or
-            `CHANGELOG.md` alone — where you are the only reader and do that
-            list as well. You have a shell either way. A finding you
-            demonstrated outranks three you reasoned about, and the half a
-            suite cannot tell anyone — does this change mean what it says, and
-            would the tests notice if it did not — is still the half worth your
-            turns.
+            `pi-review` runs beside you, also with a shell, and reports after
+            you do. So the reading half is yours, and it is the half a suite
+            cannot tell anyone — does this change mean what it says, and would
+            the tests notice if it did not: the paperwork a change owes, the
+            spec row it cites, whether a test name carries its ID as a whole
+            component, whether a title claims more than its assertions check,
+            and the workflow YAML's permissions, versions and timeouts. `REVIEW.md`
+            lists them; they are the half the other reader defers to you on.
+
+            Both of you can run things, and you should: reproducing the bug,
+            running the gate step and deriving the arithmetic are below, and a
+            finding you demonstrated outranks three you reasoned about. Take
+            what `pi-review` would not have got to, and do not re-demonstrate
+            what is already on the thread.
+
+            The exception is a pull request whose changed files are all under
+            `docs/research/` or are `CHANGELOG.md`: no `pi-review` starts on
+            one, because its `paths` filter excludes them, so the reading half
+            is yours as well and skipping it is a silent gap rather than a
+            saved turn.
 
             Ground yourself before judging. `AGENTS.md` is this repository's
             rules, and the change's spec is a row table in one of `docs/*.md`
@@ -153,11 +163,13 @@ jobs:
 
             ## What to run
 
-            A finding you demonstrated outranks three you reasoned about, and
-            the two real bugs this repository's shell reviewer found both came
-            from running the code the pull request handed it and doing that
-            code's arithmetic. `REVIEW.md` is the longer version; these are the
-            ones that pay every time.
+            All of this is yours when no `pi-review` starts, and the deeper
+            half of it is yours when one does. A finding you demonstrated
+            outranks three you reasoned about, and the two real bugs this
+            repository's shell reviewer found both came from running the code
+            the pull request handed it and doing that code's arithmetic.
+            `REVIEW.md` is the longer version; these are the ones that pay
+            every time.
 
             1. **Reproduce the bug the pull request says it fixed.** The
                checkout is the head and stays untouched, so copy it elsewhere

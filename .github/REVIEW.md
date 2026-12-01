@@ -6,8 +6,8 @@ change cites first; this file says only where your turns are worth spending.
 
 ## When both readers run
 
-While `claude-review` reads the pull request alongside you, do not spend turns on any of
-this. It is the whole of what the other reader does, and it reads faster than you do.
+`claude-review` reads the pull request alongside you and reports first, by minutes, so do not
+spend turns repeating what it covers. That half is the reading half:
 
 - `CHANGELOG.md` and docs prose, and whether the paperwork a change owes is present.
 - Whether a spec row exists, and whether a test name cites its ID as a whole component.
@@ -15,18 +15,20 @@ this. It is the whole of what the other reader does, and it reads faster than yo
 - Workflow YAML: permissions, action versions, timeouts, concurrency groups.
 - Style, structure, "consider extracting", speculative performance.
 
-It has no shell of its own beyond the one it was given on 2026-11-26 and keeps (decision 164), so
-between the two of you the difference worth paying for is not the tool list but which half each of
-you owns: that list is the other reader's, and the running below is yours. Spend your turns where
-it applies.
+Both of you have a shell — `claude-review` since 2026-11-26, kept by decision 164 — so the
+running half below is not one reader's alone. The first of you to demonstrate something posts
+it; a second demonstration of what is already on the thread is a turn spent for nothing. On a
+pull request that starts no `pi-review` — changed files all under `docs/research/` or
+`CHANGELOG.md` — `claude-review` is the only reader, and the reading half above is its alone.
 
 ## When you are the only reader
 
-`pi-review` never starts on a pull request whose files are all under `docs/research/` or are
-`CHANGELOG.md`, because its `paths` filter excludes them (the carve-out in decision 144). On
-one of those, `claude-review` is the only reader, so it does that list as well as this one.
-Nothing else is looking at the paperwork, the spec rows or the workflow YAML on that pull
-request, and skipping them is a silent gap rather than a saved turn.
+`pi-review` never starts on a pull request whose changed files are all under
+`docs/research/` or are `CHANGELOG.md`, because its `paths` filter excludes them (the
+carve-out in decision 144). On one of those, `claude-review` is the only reader, so it does
+that list as well as this one. Nothing else is looking at the paperwork, the spec rows or the
+workflow YAML on that pull request, and skipping them is a silent gap rather than a saved
+turn.
 
 ## What to spend your turns on
 
