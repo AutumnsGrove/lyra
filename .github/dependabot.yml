@@ -23,6 +23,18 @@ updates:
       npm-minor-patch:
         patterns: ["*"]
         update-types: [minor, patch]
+    # One major is refused rather than read. SvelteKit 3 builds against a compiler
+    # with a JavaScript API and TypeScript 7 does not provide one, so the
+    # playground carries its own `typescript@^6` while the workspace is on 7
+    # (decision 157). Dependabot reads that pin as a version behind and tries to
+    # close the gap every week, and the playground build fails every time (#110).
+    # Delete this ignore the week `@sveltejs/kit`'s peer range admits TypeScript 7;
+    # the group's kit bump is where that shows up. The cost of leaving it is that
+    # a TypeScript major at the root is no longer proposed either, which is small:
+    # a major is read by a person whatever opens it.
+    ignore:
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: github-actions
     directory: "/"
