@@ -15,7 +15,9 @@ this. It is the whole of what the other reader does, and it reads faster than yo
 - Workflow YAML: permissions, action versions, timeouts, concurrency groups.
 - Style, structure, "consider extracting", speculative performance.
 
-It has no shell. You do. That is the difference worth paying for, so spend your turns where
+It has no shell of its own beyond the one it was given on 2026-11-26 and keeps (decision 164), so
+between the two of you the difference worth paying for is not the tool list but which half each of
+you owns: that list is the other reader's, and the running below is yours. Spend your turns where
 it applies.
 
 ## When you are the only reader

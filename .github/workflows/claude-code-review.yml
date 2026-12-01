@@ -1,11 +1,10 @@
 name: Claude Code Review
 
-# The reader on a pull request. `pi-review` runs beside it again when it is
-# re-enabled; while it is off, this job is both readers, and its job is the
-# thing a green suite cannot tell anyone — whether the change means what it
-# says, and whether the tests would notice if it did not. The prompt below is
-# the review, so it follows this repository's rules rather than a general
-# one's (AGENTS.md, and the shell guidance in REVIEW.md).
+# The reader on a pull request, and one of two: `pi-review` runs beside it. Its
+# job is the thing a green suite cannot tell anyone — whether the change means
+# what it says, and whether the tests would notice if it did not. The prompt
+# below is the review, so it follows this repository's rules rather than a
+# general one's (AGENTS.md, and the shell guidance in REVIEW.md).
 #
 # It cannot push, and the review it posts is one comment on the pull request.
 # The job's token is passed explicitly, so it carries nothing but the
@@ -14,20 +13,21 @@ name: Claude Code Review
 # Claude app token with `contents: write`, which would quietly outrank that
 # block.
 #
-# Since 2026-11-26 it has a shell, which makes what the paragraph above is worth
-# worth saying plainly. `pi-review` is disabled while the two readers are merged
-# into one, so this job is the only one left and it does both halves: reading
-# for what a green suite cannot say, and running for what only a shell can
-# settle — the suite a body reports, a reverted fix, the arithmetic a comment
-# asserts. `Bash` is therefore allowed whole rather than through a command
-# allow-list, and the bound on what it writes is the token's scopes, not the
-# tool list: the prompt asks for one comment, but `gh api` reaches every
-# comment, label and issue state that `issues: write` and `pull-requests: write`
-# allow, and a checkout the pull request controls is text that can ask it to. A
-# shell may also print `CLAUDE_CODE_OAUTH_TOKEN` into that comment, where
-# GitHub's log masking does not reach. It still cannot push, and it still
-# cannot merge. Put the read-only list (`Read,Grep,Glob` and the three `gh pr`
-# subcommands) back when `pi-review` is re-enabled.
+# Since 2026-11-26 it has a shell too, and it keeps it now that `pi-review` is
+# back, because the case that needs one was never the case the split covers. On
+# a pull request whose files are all under `docs/research/` or are
+# `CHANGELOG.md`, `pi-review` never starts (decision 144's carve-out) and this
+# job is the only reader; before the shell, that case had a reader that could
+# not run anything. When `pi-review` does run, `REVIEW.md`'s first section says
+# which half is whose — the reading here, the running there — and the prompt
+# sends it there rather than to a shorter tool list. `Bash` is therefore
+# allowed whole rather than through a command allow-list, and the bound on what
+# it writes is the token's scopes, not the tool list: the prompt asks for one
+# comment, but `gh api` reaches every comment, label and issue state that
+# `issues: write` and `pull-requests: write` allow, and a checkout the pull
+# request controls is text that can ask it to. A shell may also print
+# `CLAUDE_CODE_OAUTH_TOKEN` into that comment, where GitHub's log masking does
+# not reach. It still cannot push, and it still cannot merge.
 on:
   pull_request:
     types: [opened, synchronize, ready_for_review, reopened]
@@ -103,12 +103,17 @@ jobs:
             REPO: ${{ github.repository }}
             PR NUMBER: ${{ github.event.pull_request.number }}
 
-            You are the reviewer on a Lyra pull request, and for now the only
-            one: `pi-review` is disabled, so nothing else is reading this. You
-            have a shell. That means a finding you demonstrated outranks three
-            you reasoned about, and the half a suite cannot tell anyone — does
-            this change mean what it says, and would the tests notice if it did
-            not — is still the half worth your turns.
+            You are the reviewer on a Lyra pull request, and one of two:
+            `pi-review` runs beside you with a shell, and `REVIEW.md`'s first
+            section says which half is whose, so do not spend turns on the list
+            it hands to the other reader. The exception is a pull request that
+            starts no `pi-review` at all — files all under `docs/research/`, or
+            `CHANGELOG.md` alone — where you are the only reader and do that
+            list as well. You have a shell either way. A finding you
+            demonstrated outranks three you reasoned about, and the half a
+            suite cannot tell anyone — does this change mean what it says, and
+            would the tests notice if it did not — is still the half worth your
+            turns.
 
             Ground yourself before judging. `AGENTS.md` is this repository's
             rules, and the change's spec is a row table in one of `docs/*.md`
