@@ -125,6 +125,23 @@ describe("pull request runs", () => {
 	});
 
 	/**
+	 * A dispatch and a push to `main` resolve to the same `github.ref`, so a group
+	 * keyed on the ref alone puts them in one bucket: with `cancel-in-progress` a
+	 * person rehearsing the gate would cancel the post-merge check on the commit
+	 * that just landed, and the reverse cancels a person's run for no reason. Both
+	 * are real, and neither is what "cancel the run it supersedes" means. The
+	 * event name is what separates them, because the ref cannot.
+	 */
+	test("a manual dispatch cannot cancel the push run it shares a ref with", async () => {
+		const workflow = await readWorkflow("ci.yml");
+		expect(triggers(workflow)).toContain("workflow_dispatch");
+		const group = workflow.concurrency?.group ?? "";
+		expect(group, "the group keyed on the ref alone lets a dispatch cancel main").toContain(
+			"github.event_name",
+		);
+	});
+
+	/**
 	 * GitHub gives a workflow triggered by Dependabot no repository secrets, so
 	 * both reviewers start on that pull request and die before they can read
 	 * anything: `pi-review` exits 1 and posts no artifact, and the Claude action
