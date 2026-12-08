@@ -11,6 +11,6 @@
 		"@autumnsgrove/lyra": "workspace:*"
 	},
 	"devDependencies": {
-		"wrangler": "4.169.0"
+		"wrangler": "4.171.0"
 	}
 }
