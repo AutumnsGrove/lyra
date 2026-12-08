@@ -6,12 +6,25 @@ on:
   push:
     branches: [main]
   pull_request:
+  # A person can run the gate by hand, on any branch. `deploy.yml` already has
+  # this door for a rehearsal, and `release.yml` runs the gate from a dispatch.
+  # This one earned its place the hard way: during the GitHub Actions outage on
+  # 2026-12-07 a pull request's runs stalled at startup carrying no jobs at all,
+  # `gh run rerun` refused them as "already running", and with only a push or a
+  # pull_request to go on, starting a run would have meant pushing a commit that
+  # changed nothing.
+  workflow_dispatch:
 
 # A force-push replaces the run it superseded. Two pipelines reporting on the
 # same commit is noise, and the older one is answering a question nobody is
 # asking any more.
+#
+# The event name is part of the key because a push to `main` and a manual
+# dispatch on `main` are both `refs/heads/main`: without it, a dispatch would
+# cancel the post-merge check on the commit that just landed, and the other way
+# round. They answer different questions and must not share a group.
 concurrency:
-  group: ci-${{ github.event.pull_request.number || github.ref }}
+  group: ci-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 # Nothing here writes to the repository, so nothing here may.

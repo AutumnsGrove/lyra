@@ -54,5 +54,11 @@
 		"vitest": "^5.1.2",
 		"wrangler": "4.169.0",
 		"yaml": "2.9.1"
+	},
+	"pnpm": {
+		"//overrides": "GHSA-37g9-w4hg-h9qr: `miniflare` pins `ws` to an exact 8.21.0, so it cannot pick up the pong-flood fix on its own, and the pin is still there in `miniflare@latest`. This is a dev-only toolchain dependency with no runtime exposure (see scripts/audit.ts), so the override moves it inside 8.x and no further. Drop it once miniflare's own pin reaches 8.23.0.",
+		"overrides": {
+			"ws@<8.23.0": "8.23.1"
+		}
 	}
 }

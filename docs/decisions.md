@@ -620,6 +620,14 @@ Two pieces of prose were wrong and are fixed rather than left to rot. `.github/R
 
 What would reverse it is the same thing that would reverse decision 144: one reader proving it catches what the other does not, and the other paying for nothing.
 
+### 165. A vulnerable transitive toolchain dependency is overridden, not allow-listed
+
+Decided 2026-12-07, while clearing the two open Dependabot pull requests. Both were green apart from `audit`, and neither diff was the cause: `GHSA-37g9-w4hg-h9qr` (high, `ws` memory-exhaustion via unbounded automatic pong responses) was published on 2026-11-12 and `main` had been carrying the vulnerable version since. That is the shape `audit`'s carve-out predicts — a scan that depends on the world going red for a reason nobody in the diff introduced — and it is worth knowing which of the two ways out it calls for.
+
+The advisory has a fix, `ws@8.23.0`, and the tree could not reach it. `happy-dom` asks for `^8.21.0` and would have floated up on its own, but `miniflare` pins `ws` to an exact `8.21.0`, and that pin is still there in `miniflare@latest`, so waiting was not a plan. `pnpm.overrides` in the root `package.json` moves it: `ws@<8.23.0` becomes `8.23.1`, and the selector is a range on purpose so a future parent that asks for something newer keeps it rather than being dragged back down. `scripts/security-allow.json` was the other door and is deliberately not used: an allow entry records living with an advisory, and there was nothing to live with once one line forces the patched version. The allow file says as much itself — remove an entry when the fix lands — and adding one here would have made the weekly run quieter without making the tree safer.
+
+The risk is bounded by what `ws` is doing here. It is dev-only, reached through `miniflare` and `happy-dom`, and `scripts/audit.ts` already states the argument this rests on: the published package has no runtime dependencies at all, so nothing a consumer installs inherits it, and what is left is the toolchain that runs in CI with the gate's permissions. Overriding an exact pin inside the same major is the smallest move that clears it, and `test:workers` — which is `miniflare` in the real runtime — is the check that would notice if 8.23.1 disagreed with the pin it overrides. What would reverse it is `miniflare` publishing a pin at or above 8.23.0, at which point the override is dead weight and should be deleted rather than left to drift; the same applies to a `ws` 9.x that this range would not follow.
+
 ## Not discussed yet
 
 Nothing. The two questions the first slice carried are closed in 103, and what remains is writing rather than deciding: the spec rows for each area (a row table with IDs, written as each is built, decision 62), and the exact fields of each task's input, which each task defines when it is written.
