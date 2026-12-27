@@ -38,7 +38,7 @@ function replyStream(): string {
 	return [
 		`data: ${JSON.stringify({
 			id: "gen-1",
-			model: "deepseek/deepseek-v4.1-flash-1017",
+			model: "deepseek/deepseek-v4.1-flash-1214",
 			choices: [{ index: 0, delta: { content: "hello" }, finish_reason: "stop" }],
 		})}`,
 		"",
@@ -84,7 +84,7 @@ test("PGS05 the allow-list is the default until a deployment sets one", () => {
 	expect(modelsFrom(env({ PLAYGROUND_MODELS: "" }))).toEqual(DEFAULT_MODELS);
 	expect(modelsFrom(env({ PLAYGROUND_MODELS: "   " }))).toEqual(DEFAULT_MODELS);
 	// The model Autumn asked to try first is the one a run uses with no picker yet.
-	expect(DEFAULT_MODELS[0]).toBe("deepseek/deepseek-v4.1-flash-1017");
+	expect(DEFAULT_MODELS[0]).toBe("deepseek/deepseek-v4.1-flash-1214");
 });
 
 test("PGS05 a deployment's own list keeps its order and drops blanks", () => {
@@ -101,7 +101,7 @@ test("PGS04 openrouter is the default source, and it asks the provider for the f
 	const { deps, requests } = recordingDeps();
 	const slot = modelFor(
 		env({
-			PLAYGROUND_MODELS: "deepseek/deepseek-v4.1-flash-1017",
+			PLAYGROUND_MODELS: "deepseek/deepseek-v4.1-flash-1214",
 			LYRA_PLAYGROUND_OPENROUTER_API_KEY: "a-key-for-a-test",
 		}),
 		deps,
@@ -122,7 +122,7 @@ test("PGS04 openrouter is the default source, and it asks the provider for the f
 	expect(requests).toHaveLength(1);
 	expect(requests[0]?.url).toBe("https://openrouter.ai/api/v1/chat/completions");
 	// The body names the model a run would ask, not the whole list.
-	expect(JSON.parse(requests[0]?.body ?? "{}").model).toBe("deepseek/deepseek-v4.1-flash-1017");
+	expect(JSON.parse(requests[0]?.body ?? "{}").model).toBe("deepseek/deepseek-v4.1-flash-1214");
 });
 
 test("PGS04 the key reaches the adapter under its own name, from the prefixed binding", async () => {

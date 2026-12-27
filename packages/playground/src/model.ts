@@ -57,9 +57,10 @@ export const PLACEHOLDER_MODEL: ModelSlot = {
 /**
  * What a run asks when the deployment sets no list: one model, which is the one Autumn
  * said to try first. A picker over a free-text id would turn a typo into a failed run
- * and a surprise bill, which is the plan's own reason for an allow-list.
+ * and a surprise bill, which is the plan's own reason for an allow-list. The 1214
+ * snapshot replaced 1017 on 2026-12-15.
  */
-export const DEFAULT_MODELS: readonly string[] = ["deepseek/deepseek-v4.1-flash-1017"];
+export const DEFAULT_MODELS: readonly string[] = ["deepseek/deepseek-v4.1-flash-1214"];
 
 /** The sources this Worker can build. `lumen` arrives with slice 8's demonstration. */
 export const MODEL_SOURCES = ["openrouter", "placeholder"] as const;

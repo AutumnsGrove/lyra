@@ -35,7 +35,7 @@ Concretely:
   model's thinking trace**, and the trace survives a reload because it is on the record;
 - **steer, follow-up, stop**, a **question/approval card** answered in the page, a **status line** (state,
   turns, usage, which limit if any), and a **record panel**;
-- a **model picker** over a short allow-list, with `deepseek/deepseek-v4.1-flash-1017` in it, because it is
+- a **model picker** over a short allow-list, with `deepseek/deepseek-v4.1-flash-1214` in it, because it is
   the model Autumn wants to try first;
 - a **hard per-tenant, per-UTC-day cost cap** from a binding: over the cap, a new run is refused, a
   running one finishes;
@@ -75,7 +75,7 @@ their record; the slices cite it as the authority, so if they belong on the issu
   (WSK04), so the page resets on either. The Worker's token comes
   from a secret binding, and it is what stops a passer-by using the deployment.
 - **One model picker over an allow-list** in a binding (`PLAYGROUND_MODELS`), with
-  `deepseek/deepseek-v4.1-flash-1017` first. A free-text model id would turn a typo into a failed run and a
+  `deepseek/deepseek-v4.1-flash-1214` first. A free-text model id would turn a typo into a failed run and a
   surprise bill.
 - **A sidebar of conversations**, each a session, listed from an index the playground owns. The index
   holds each conversation's id, its label, when it was last used, and **the recipe it runs**, so the page
