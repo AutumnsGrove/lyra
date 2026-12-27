@@ -186,7 +186,7 @@ jobs:
           name: release-notes
           path: body.md
           if-no-files-found: ignore
-      - uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
+      - uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
         # The ref is checked here as well: the release page is the one thing a tag
         # must always reach, so it does not rest on input handling alone.
         if: ${{ startsWith(github.ref, 'refs/tags/') && inputs.dry_run != true }}
