@@ -42,17 +42,17 @@
 		"test:playground": "pnpm --filter @autumnsgrove/lyra-playground test"
 	},
 	"devDependencies": {
-		"@cloudflare/vitest-plugin": "1.10.3",
-		"@cloudflare/workers-types": "5.20261203.1",
+		"@cloudflare/vitest-plugin": "1.13.0",
+		"@cloudflare/workers-types": "5.20261217.1",
 		"@kjanat/actionlint": "1.17.1",
-		"@types/node": "^26.6.11",
+		"@types/node": "^26.6.12",
 		"@vitest/coverage-v8": "^5.1.2",
 		"fast-check": "4.11.0",
-		"prettier": "^3.10.2",
+		"prettier": "^3.10.3",
 		"typescript": "^7.0.2",
-		"vite": "^8.4.1",
+		"vite": "^8.4.4",
 		"vitest": "^5.1.2",
-		"wrangler": "4.171.0",
+		"wrangler": "4.176.0",
 		"yaml": "2.9.1"
 	},
 	"pnpm": {
